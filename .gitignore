@@ -5,3 +5,14 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
