@@ -1,0 +1,345 @@
+
+.approval-page {
+  padding: 24px;
+  color: var(--text-primary);
+}
+
+.approval-page .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.approval-page .page-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.approval-page .page-header p,
+.section-heading p {
+  color: var(--text-secondary);
+}
+
+.approval-header-icon {
+  padding: 15px;
+  border-radius: 12px;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.approval-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.approval-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+
+.approval-stat-card h3 {
+  font-size: 25px;
+  margin: 0 0 5px;
+}
+
+.approval-stat-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.stat-icon {
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.pending-icon { color: #d97706; background: #fef3c7; }
+.approved-icon { color: #16a34a; background: #dcfce7; }
+.rejected-icon { color: #dc2626; background: #fee2e2; }
+.total-icon { color: #2563eb; background: #dbeafe; }
+
+.approval-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  color: var(--text-primary);
+}
+
+.approval-toolbar {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.approval-search,
+.approval-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 14px;
+  background: var(--card-bg);
+}
+
+.approval-search {
+  flex: 1;
+}
+
+.approval-search input,
+.approval-filter select {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  width: 100%;
+}
+
+.approval-filter select {
+  width: auto;
+}
+
+.approval-section {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  margin-bottom: 6px;
+}
+
+.plan-count {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.approval-table-wrapper {
+  overflow-x: auto;
+}
+
+.approval-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.approval-table th,
+.approval-table td {
+  padding: 15px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.approval-table th {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.plan-id {
+  font-weight: 600;
+}
+
+.community-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.community-cell small {
+  display: block;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+.risk-badge,
+.status-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.risk-critical { background: #fee2e2; color: #dc2626; }
+.risk-high { background: #ffedd5; color: #c2410c; }
+.risk-medium { background: #fef3c7; color: #a16207; }
+.risk-low { background: #dcfce7; color: #15803d; }
+
+.status-pending { background: #fef3c7; color: #a16207; }
+.status-approved { background: #dcfce7; color: #15803d; }
+.status-rejected { background: #fee2e2; color: #dc2626; }
+
+.approval-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.approval-actions button {
+  border: none;
+  padding: 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.view-btn { background: #dbeafe; color: #2563eb; }
+.approve-btn { background: #dcfce7; color: #16a34a; }
+.reject-btn { background: #fee2e2; color: #dc2626; }
+
+.empty-state {
+  text-align: center !important;
+  padding: 35px !important;
+  color: var(--text-secondary);
+}
+
+.approval-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.approval-modal {
+  width: 100%;
+  max-width: 550px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header p {
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.detail-row > span:first-child {
+  color: var(--text-secondary);
+}
+
+.detail-row strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: right;
+}
+
+.plan-description {
+  margin-top: 20px;
+}
+
+.plan-description p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.modal-actions button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.modal-approve-btn {
+  background: #16a34a;
+  color: white;
+}
+
+.modal-reject-btn {
+  background: #dc2626;
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .approval-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .approval-page {
+    padding: 12px;
+  }
+
+  .approval-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .approval-toolbar {
+    flex-direction: column;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+}

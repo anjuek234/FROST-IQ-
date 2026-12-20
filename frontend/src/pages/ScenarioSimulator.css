@@ -1,0 +1,508 @@
+
+/* =====================================
+   SCENARIO SIMULATOR - MAIN CONTAINER
+===================================== */
+
+.simulation-page {
+  width: 100%;
+  padding: 28px 36px;
+  box-sizing: border-box;
+  color: #1e293b;
+}
+
+/* =====================================
+   PAGE HEADER
+===================================== */
+
+.simulation-page .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.simulation-page .page-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.simulation-page .page-header p {
+  margin: 0;
+  color: #78869a;
+  line-height: 1.6;
+}
+
+.simulation-heading-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #dbeafe;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+/* =====================================
+   WARNING SECTION
+===================================== */
+
+.simulation-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 18px 20px;
+  margin-bottom: 25px;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.simulation-warning svg {
+  flex-shrink: 0;
+}
+
+.simulation-warning strong {
+  font-size: 15px;
+}
+
+.simulation-warning p {
+  margin: 7px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   SIMULATION CONFIGURATION CARD
+===================================== */
+
+.simulation-control-card {
+  background: #ffffff;
+  padding: 26px;
+  border-radius: 14px;
+  margin-bottom: 28px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.simulation-control-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 21px;
+}
+
+.simulation-control-card h2 svg {
+  color: #2563eb;
+}
+
+.simulation-control-card > p {
+  color: #78869a;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* =====================================
+   SIMULATION FORM
+===================================== */
+
+.simulation-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: end;
+  margin-top: 25px;
+}
+
+.simulation-page .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.simulation-page label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #344054;
+}
+
+.simulation-page select {
+  width: 100%;
+  min-height: 45px;
+  padding: 10px 13px;
+  box-sizing: border-box;
+  border: 1px solid #d5dce5;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #344054;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.simulation-page select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Selected Road Details */
+
+.simulation-road-details {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+  border-radius: 9px;
+  background: #f1f5f9;
+  min-width: 0;
+}
+
+.simulation-road-details span {
+  color: #78869a;
+  font-size: 13px;
+}
+
+.simulation-road-details strong {
+  color: #1e293b;
+  font-size: 15px;
+}
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.simulation-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.simulation-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 11px 19px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.simulation-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.simulation-actions .submit-btn {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.simulation-actions .submit-btn:hover {
+  background: #1d4ed8;
+}
+
+.simulation-actions .reset-simulation-btn {
+  background: #e5e7eb;
+  color: #344054;
+}
+
+.simulation-actions .reset-simulation-btn:hover {
+  background: #d1d5db;
+}
+
+/* =====================================
+   SIMULATION RESULTS HEADER
+===================================== */
+
+.simulation-results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.simulation-results-header h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.simulation-results-header p {
+  margin: 0;
+  color: #78869a;
+  font-size: 14px;
+}
+
+.simulation-complete-badge {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =====================================
+   SUMMARY CARDS
+===================================== */
+
+.simulation-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.simulation-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 23px;
+  background: #ffffff;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.simulation-summary-card svg {
+  width: 24px;
+  height: 24px;
+  color: #2563eb;
+}
+
+.simulation-summary-card h3 {
+  margin: 4px 0;
+  color: #78869a;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.simulation-summary-card h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* =====================================
+   COMPARISON TABLE
+===================================== */
+
+.simulation-table-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.simulation-table-card h2 {
+  margin: 0 0 22px;
+  font-size: 21px;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.simulation-table-card table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+.simulation-table-card th,
+.simulation-table-card td {
+  padding: 15px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.simulation-table-card th {
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.simulation-table-card td {
+  color: #596579;
+}
+
+.simulation-table-card td strong {
+  color: #1e293b;
+}
+
+/* =====================================
+   RESULT STATUS LABELS
+===================================== */
+
+.simulation-status {
+  display: inline-block;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.simulation-status.affected {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.simulation-status.safe {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.simulation-status.blocked {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* =====================================
+   COORDINATOR RECOMMENDATION
+===================================== */
+
+.simulation-recommendation {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 22px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.simulation-recommendation > svg {
+  flex-shrink: 0;
+}
+
+.simulation-recommendation h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.simulation-recommendation p {
+  margin: 7px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   EMPTY STATE
+===================================== */
+
+.simulation-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 25px;
+  border-radius: 14px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.simulation-empty-state svg {
+  color: #2563eb;
+}
+
+.simulation-empty-state h3 {
+  margin: 16px 0 8px;
+  color: #1e293b;
+  font-size: 19px;
+}
+
+.simulation-empty-state p {
+  max-width: 550px;
+  margin: 0;
+  color: #78869a;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+  .simulation-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .simulation-page {
+    padding: 20px;
+  }
+
+  .simulation-form {
+    grid-template-columns: 1fr;
+  }
+
+  .simulation-results-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .simulation-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .simulation-page {
+    padding: 15px;
+  }
+
+  .simulation-page .page-header {
+    align-items: flex-start;
+  }
+
+  .simulation-page .page-header h1 {
+    font-size: 23px;
+  }
+
+  .simulation-heading-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .simulation-control-card,
+  .simulation-table-card {
+    padding: 17px;
+  }
+
+  .simulation-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .simulation-actions button {
+    width: 100%;
+  }
+
+  .simulation-recommendation {
+    padding: 16px;
+  }
+}
