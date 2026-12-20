@@ -1,0 +1,121 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Description: FROST-IQ Emergency Logistics Backend
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 15
+    MemorySize: 256
+    CodeUri: .
+    Environment:
+      Variables:
+        WAREHOUSE_TABLE: FrostIQ-Warehouses
+        DELIVERY_TABLE: FrostIQ-Deliveries
+        INCIDENT_TABLE: FrostIQ-Incidents
+        INVENTORY_TABLE: FrostIQ-Inventory
+        AWS_REGION: ap-south-1
+
+Resources:
+
+  FrostIQApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: dev
+
+  WarehouseTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: FrostIQ-Warehouses
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
+  DeliveryTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: FrostIQ-Deliveries
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
+  WarehouseFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src.handlers.warehouse_handler.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref WarehouseTable
+      Events:
+        ListWarehouses:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FrostIQApi
+            Path: /warehouses
+            Method: GET
+        GetWarehouse:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FrostIQApi
+            Path: /warehouses/{id}
+            Method: GET
+        CreateWarehouse:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FrostIQApi
+            Path: /warehouses
+            Method: POST
+
+  DeliveryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src.handlers.delivery_handler.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DeliveryTable
+      Events:
+        ListDeliveries:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FrostIQApi
+            Path: /deliveries
+            Method: GET
+        CreateDelivery:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FrostIQApi
+            Path: /deliveries
+            Method: POST
+        UpdateDelivery:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FrostIQApi
+            Path: /deliveries/{id}
+            Method: PATCH
+
+  ScenarioFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src.handlers.scenario_handler.lambda_handler
+      Events:
+        RunScenario:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FrostIQApi
+            Path: /scenarios/simulate
+            Method: POST
+
+Outputs:
+  ApiUrl:
+    Description: FROST-IQ API Gateway URL
+    Value: !Sub "https://${FrostIQApi}.execute-api.${AWS::Region}.amazonaws.com/dev"
